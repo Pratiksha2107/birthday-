@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+    }
+
+    .container {
+        padding: 50px 20px;
+        max-width: 800px;
+        margin: auto;
+    }
+
+    h1 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        margin-top: 40px;
+        font-size: 2rem;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        padding: 25px;
+        margin: 25px 0;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    p {
+        font-size: 1.2rem;
+        line-height: 1.8;
+    }
+
+    button {
+        margin-top: 30px;
+        padding: 15px 35px;
+        font-size: 1.2rem;
+        background: #ff4081;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #e91e63;
+    }
+
+    footer {
+        margin-top: 40px;
+        font-size: 1rem;
+        opacity: 0.9;
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+    <h1>🎉 Happy Birthday 🎂</h1>
+    <p>To the one who means the world to me 💖</p>
+
+    <div class="card">
+        <p>
+            Today isn’t just your birthday,  
+            it’s a reminder of how special you are ✨  
+            You bring happiness, warmth, and smiles  
+            wherever you go 💫
+        </p>
+    </div>
+
+    <div class="card">
+        <p>
+            Thank you for being you —  
+            for your kindness, your strength,  
+            and your beautiful heart ❤️  
+            My world is better with you in it 🌍
+        </p>
+    </div>
+
+    <div class="card">
+        <p>
+            May this year give you  
+            endless success 🎯  
+            peaceful days 🌈  
+            and all the love you deserve 💕
+        </p>
+    </div>
+
+    <h2>🎊 Let’s Celebrate 🎊</h2>
+    <button onclick="startConfetti()">Click for Magic ✨</button>
+
+    <footer>
+        Made with love 💌 just for you
+    </footer>
+</div>
+
+<script>
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let confetti = [];
+
+    function createConfetti() {
+        confetti = [];
+        for (let i = 0; i < 250; i++) {
+            confetti.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                size: Math.random() * 6 + 4,
+                speed: Math.random() * 3 + 2,
+                color: `hsl(${Math.random() * 360},100%,50%)`
+            });
+        }
+    }
+
+    function drawConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        confetti.forEach(c => {
+            ctx.beginPath();
+            ctx.fillStyle = c.color;
+            ctx.arc(c.x, c.y, c.size, 0, Math.PI * 2);
+            ctx.fill();
+
+            c.y += c.speed;
+            if (c.y > canvas.height) {
+                c.y = -10;
+            }
+        });
+
+        requestAnimationFrame(drawConfetti);
+    }
+
+    function startConfetti() {
+        createConfetti();
+        drawConfetti();
+    }
+</script>
+
+</body>
+</html>
